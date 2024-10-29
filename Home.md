@@ -14,16 +14,18 @@ Monty home device is consistent with temperature, humidity, CO2, and biogas sens
 In this, the only use of the sensor are to interact with the application and monitor compost. All the readings will take every 50 minutes to monitor compost because it is not a fastly changing environment. This is optimized for compost monitoring,
 These reading 
 Introduction to Bluetooth Low Energy (BLE)
-Bluetooth Low Energy (BLE) is a wireless communication technology designed for short-range data exchange, specifically optimized for low power consumption. This makes it ideal for devices that require long battery life, such as wearable gadgets, health monitors, and IoT sensors. Unlike traditional Bluetooth, which prioritizes constant data streaming, BLE is structured around infrequent transmissions, allowing it to conserve energy while still supporting efficient connectivity. For more in-depth information on how BLE operates and its applications, you can read furtherhttps://www.icoverlover.com.au/mobile-tech-news-tips/what-is-ble-bluetooth-low-energy-and-how-does-it-work/?srsltid=AfmBOoqz0BnhdAatjVkBBFQeuPuzZLTKHogvsE8UwuXVcqT1bZ-nZiIv
-Embedded Systems
+Bluetooth Low Energy (BLE) is a wireless communication technology designed for short-range data exchange, specifically optimized for low power consumption. This makes it ideal for devices that require long battery life, such as wearable gadgets, health monitors, and IoT sensors. Unlike traditional Bluetooth, which prioritizes constant data streaming, BLE is structured around infrequent transmissions, allowing it to conserve energy while still supporting efficient connectivity. For more in-depth information on how BLE operates and its applications, you can read further
+
+https://www.icoverlover.com.au/mobile-tech-news-tips/what-is-ble-bluetooth-low-energy-and-how-does-it-work/?srsltid=AfmBOoqz0BnhdAatjVkBBFQeuPuzZLTKHogvsE8UwuXVcqT1bZ-nZiIv
+
+## Embedded Systems
 Embedded systems are everywhere, forming the backbone of countless smart devices and applications that enhance daily life, from home automation to industrial controls. These systems are typically programmed to perform repetitive tasks with precision and efficiency, making them ideal for real-time operations in resource-constrained environments. The Raspberry Pi and ESP32 are standout examples within this field, each tailored to meet different needs and project scales.
 In contrast, the 
 
 
-Raspberry Pi
+### Raspberry Pi
 The Raspberry Pi, with its powerful ARM-based architecture, acts as a mini-computer that can run a full Linux operating system, allowing for multi-threaded applications, high-resolution multimedia processing, and even AI and machine learning tasks. This versatility has made it a go-to for educational purposes, complex IoT projects, and hobbyists exploring automation, robotics, and beyond. Its expandability through GPIO pins enables connections with sensors, motors, and cameras, which further extends its application potential.
 picture
-pipcture
 
 https://www.raspberrypi.com/
 
