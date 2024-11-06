@@ -1,29 +1,61 @@
 
 
+This project sends an alert using IFTTT when the temperature exceeds a threshold, creating a smart notification system.
 
+## Components Needed
+- **Raspberry Pi Zero 2 with Wi-Fi**
+- **IFTTT account** for creating Webhooks
 
-## Objective
-Send an IFTTT alert when the temperature exceeds a specified threshold.
+## Setup and Wiring
 
-## IFTTT Overview
-IFTTT (If This Then That) is a free web-based service to create chains of simple conditional statements. In this project, we’ll use IFTTT’s Webhooks service to send an alert when the temperature from the Monty Home device is too high.
-
-## Setting Up IFTTT
-1. Sign up for an account at [IFTTT](https://ifttt.com/).
-2. Create a new **Applet** with a Webhook trigger:
-   - Choose **Webhooks** as the “If” trigger.
-   - Set up a new event name (e.g., `temperature_alert`).
-3. Copy your Webhooks **API Key** from the IFTTT settings.
+No specific wiring is required beyond connecting the Pi to Wi-Fi. Create an IFTTT account and set up a Webhook applet to send notifications based on temperature thresholds.
 
 ## Code Explanation
-- **Temperature Query**: Uses `;QT\r\n` to get temperature data.
-- **IFTTT Webhook**: Sends a POST request to IFTTT if the temperature exceeds the threshold.
 
-## Running the Code
-1. Replace `IFTTT_EVENT_NAME` and `IFTTT_KEY` in the script with your values.
-2. Run the script:
-   ```bash
-   python3 project3_ifttt_alert.py
-   ```
+### Full Code
 
---- 
+```python
+import asyncio
+from bleak import BleakScanner, BleakClient
+import requests
+
+# IFTTT configuration
+IFTTT_EVENT_NAME = "temperature_alert"  # Your IFTTT event name
+IFTTT_KEY = "your_ifttt_key_here"       # Replace with your IFTTT key
+IFTTT_URL = f"https://maker.ifttt.com/trigger/{IFTTT_EVENT_NAME}/with/key/{IFTTT_KEY}"
+TEMPERATURE_THRESHOLD = 26.0
+```
+
+### Explanation:
+- **IFTTT_URL**: Configures the URL for the Webhook with `IFTTT_EVENT_NAME` and `IFTTT_KEY`. Replace these with your actual IFTTT values.
+
+### Connecting to Device and Sending Data
+
+```python
+async def connect_and_send_queries(device):
+    async with BleakClient(device.address) as client:
+        def notification_handler(sender, data):
+            response = data.decode().strip()
+            if response.startswith(";RT"):
+                temp_value = int(response.replace(";RT ", "")) / 100
+                print(f"Temperature: {temp_value}°C")
+
+                # Send IFTTT request if temperature exceeds threshold
+                if temp_value > TEMPERATURE_THRESHOLD:
+                    response = requests.post(IFTTT_URL, json={"value1": temp_value})
+                    print("Alert sent!" if response.status_code == 200 else "Failed to send alert")
+```
+
+The code checks the temperature and sends an HTTP POST request to the IFTTT Webhook if the temperature exceeds the threshold.
+
+### Main Loop
+
+```python
+async def run_queries(device):
+    while True:
+        await connect_and_send_queries(device)
+        await asyncio.sleep(QUERY_DELAY)
+```
+
+---
+
