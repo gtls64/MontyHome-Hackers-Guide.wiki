@@ -1,7 +1,4 @@
 
-
-# Project 2: Display Temperature and Humidity on I2C Display
-
 This project uses an I2C OLED display connected to the Raspberry Pi to show real-time temperature and humidity data from the Monty Home device.
 
 ## Components Needed
