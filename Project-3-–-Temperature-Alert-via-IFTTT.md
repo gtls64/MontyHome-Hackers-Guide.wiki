@@ -2,6 +2,8 @@
 
 This project sends an alert using IFTTT when the temperature exceeds a threshold, creating a smart notification system.
 
+code : https://github.com/gtls64/MontyHome-Hackers-Guide/blob/main/sample-projects/ifttt-request.py
+
 ## Components Needed
 - **Raspberry Pi Zero 2 with Wi-Fi**
 - **IFTTT account** for creating Webhooks
