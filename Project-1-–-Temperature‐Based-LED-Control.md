@@ -1,5 +1,4 @@
 
-### **Page 4: Project 1 – Temperature-Based LED Control**
 
 ## Objective
 Control an LED based on the temperature data received from the Monty Home device.
