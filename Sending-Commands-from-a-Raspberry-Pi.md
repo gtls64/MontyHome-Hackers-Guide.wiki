@@ -1,5 +1,5 @@
 
-# Connecting and Sending Commands from a Raspberry Pi
+
 
 We’ll use the Raspberry Pi to connect to the Monty Home device, send commands, and receive data. This section covers setting up BLE on the Pi, installing necessary libraries, and running Python scripts.
 
