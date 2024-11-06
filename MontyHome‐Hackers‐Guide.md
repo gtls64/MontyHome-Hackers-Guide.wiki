@@ -1,73 +1,212 @@
+Here’s the complete guide in Markdown format for easy copying into your GitHub wiki.
+
+---
+
+### Page 1: Introduction
+
 # Welcome to the MontyHome-Hackers-Guide
 
+Welcome to the **Monty Home Device Hacking Guide**! This guide provides everything you need to know to extend the capabilities of the Monty Home BLE device. This guide assumes you have a Raspberry Pi Zero 2 and a basic understanding of Python, but it will cover key concepts in Bluetooth Low Energy (BLE), Raspberry Pi setup, and connecting external hardware.
 
-# Introduction
-## Introduction to Monty Monitor
-### Basic Introductions
+---
 
-The Monty Monitor by Monty Compost Co is an innovative tool designed to optimize and simplify compost management. Tailored for both industrial and community composting facilities, the Monty Monitor offers real-time insights into compost conditions, including temperature, moisture levels, and decomposition status. By leveraging this data, compost operators can ensure optimal conditions, boosting efficiency and quality in organic waste breakdown. Monty Monitor is a user-friendly, robust solution that reduces manual monitoring and empowers users with actionable data, making it easier to maintain high-quality compost while supporting sustainable waste practices.
+## What is Bluetooth Low Energy (BLE)?
+Bluetooth Low Energy (BLE) is a wireless communication technology optimized for low power consumption, making it ideal for IoT devices that need to run on small batteries. Unlike traditional Bluetooth, BLE transmits data in small bursts instead of continuous streaming, conserving energy while still allowing devices to communicate.
 
-### Capabilities
-### Sensors
-Monty home device is consistent with temperature, humidity, CO2, and biogas sensors. With the Monty application, you can see the readings from the Monty application on your phone. 
-### Limitations
-In this, the only use of the sensor are to interact with the application and monitor compost. All the readings will take every 50 minutes to monitor compost because it is not a fastly changing environment. This is optimized for compost monitoring,
-These reading 
-Introduction to Bluetooth Low Energy (BLE)
-Bluetooth Low Energy (BLE) is a wireless communication technology designed for short-range data exchange, specifically optimized for low power consumption. This makes it ideal for devices that require long battery life, such as wearable gadgets, health monitors, and IoT sensors. Unlike traditional Bluetooth, which prioritizes constant data streaming, BLE is structured around infrequent transmissions, allowing it to conserve energy while still supporting efficient connectivity. For more in-depth information on how BLE operates and its applications, you can read further
+### Key Concepts of BLE
+1. **GATT (Generic Attribute Profile)**: BLE devices use the GATT profile to structure data exchange between devices. Each device can be either a **GATT server** (stores data) or **GATT client** (requests data).
+2. **Services and Characteristics**: BLE data is organized into **services** (groups of related data) and **characteristics** (individual data points).
 
-https://www.icoverlover.com.au/mobile-tech-news-tips/what-is-ble-bluetooth-low-energy-and-how-does-it-work/?srsltid=AfmBOoqz0BnhdAatjVkBBFQeuPuzZLTKHogvsE8UwuXVcqT1bZ-nZiIv
+### Additional Resources on BLE
+- [Bluetooth Low Energy Explained](https://www.novelbits.io/bluetooth-low-energy-introduction/)
+- [Adafruit BLE Learning Guide](https://learn.adafruit.com/introducing-the-adafruit-bluefruit-le-uart-friend/ble-basics)
 
-## Embedded Systems
-Embedded systems are everywhere, forming the backbone of countless smart devices and applications that enhance daily life, from home automation to industrial controls. These systems are typically programmed to perform repetitive tasks with precision and efficiency, making them ideal for real-time operations in resource-constrained environments. The Raspberry Pi and ESP32 are standout examples within this field, each tailored to meet different needs and project scales.
-In contrast, the 
+---
 
+## Getting Started with the Raspberry Pi
 
-### Raspberry Pi
-The Raspberry Pi, with its powerful ARM-based architecture, acts as a mini-computer that can run a full Linux operating system, allowing for multi-threaded applications, high-resolution multimedia processing, and even AI and machine learning tasks. This versatility has made it a go-to for educational purposes, complex IoT projects, and hobbyists exploring automation, robotics, and beyond. Its expandability through GPIO pins enables connections with sensors, motors, and cameras, which further extends its application potential.
-picture
+The Raspberry Pi Zero 2 is a small, affordable computer that can run a Linux-based operating system, connect to external devices, and support BLE communication. We’ll use it as our central hub for connecting to the Monty Home device.
 
-https://www.raspberrypi.com/
+### Raspberry Pi Setup Steps
+1. **Download Raspberry Pi Imager**: [Raspberry Pi Imager](https://www.raspberrypi.com/software/) makes it easy to install the OS on your microSD card.
+2. **Install Raspberry Pi OS**: Use Raspberry Pi OS Lite if you don’t need a desktop environment.
+3. **Enable Headless Operation**: If you’re not connecting a monitor, create an empty file named `ssh` and a `wpa_supplicant.conf` file on the SD card’s boot directory to enable SSH and Wi-Fi.
 
-ESP32
-ESP32 microcontroller is specifically engineered for low-power tasks with built-in Bluetooth and Wi-Fi, providing a reliable platform for remote sensor nodes, wearable technology, and energy-efficient IoT solutions. With deep sleep modes and minimal energy requirements, the ESP32 shines in environments where devices need to function on small batteries for extended periods. Its compatibility with programming environments like Arduino IDE, MicroPython, and ESP-IDF also makes it accessible for both beginners and advanced developers.
+### Helpful Links for Setup
+- [Setting Up a Headless Raspberry Pi](https://www.raspberrypi.org/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi)
+- [Raspberry Pi GPIO Pin Guide](https://pinout.xyz/)
 
-![](https://images.unsplash.com/photo-1649559295229-961cbad5d13f?q=80&w=1931&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D)
-Together, the Raspberry Pi and ESP32 demonstrate the adaptability of embedded systems, catering to projects that range from simple, single-purpose tasks to complex, multi-functional applications across sectors like healthcare, agriculture, manufacturing, and smart cities. These platforms showcase how embedded systems are central to the connectivity and intelligence of modern devices, driving the growth of the Internet of Things (IoT) and the seamless integration of technology into our daily lives.
+---
 
-First Steps
-Accessing Monty Monitor from your phone
-To access the Montey home device from your phone, you can use a simple application to type queries and send requests to the Montey device.
+### Page 2: Connecting the BLE Device via Smartphone
 
-Applications
-Android
+Using a smartphone BLE app allows you to test BLE commands easily. This page will guide you through scanning, connecting, and sending commands.
 
+## 1. Install a BLE Scanner App
+Download a BLE scanner app on your smartphone to discover and connect to the Monty Home device:
+   - [nRF Connect for Mobile (iOS and Android)](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile)
+   - [BLE Scanner for iOS](https://apps.apple.com/us/app/ble-scanner-4-0/id1221763603)
 
-Basic Commands
-Connecting a Raspberry Pi to a Monty Monitor
-In these demonstrations, we are using Raspberry Pi Zero 2w. It's the most cost-effective Raspberry Pi that has an mini HDMI output, USB IO port,  40 GPIO pins as well as the capability to connect a camera for extended applications. This version of Raspberry Pi offers a desktop and headless interfaces to connect with the device.
-Setup
-To set up your Raspberry Pi Zero 2W, you'll need a microSD card to install the Raspberry Pi OS. There are two main OS options: Raspberry Pi OS with Desktop, which provides a full graphical interface, and Raspberry Pi OS Lite (headless version), ideal if you're running it without a monitor or keyboard.
+## 2. Scanning for the Monty Home Device
+1. Open the app, enable Bluetooth, and tap **Scan**.
+2. Look for the device with the name "MontyHome" or the device name specified in your configuration.
+3. Tap the device to connect.
 
-Instructions:
+## 3. Sending and Receiving Commands
+After connecting, navigate to the **Services** or **Characteristics** section:
+- **Write Characteristic**: Enter and send commands to request data, such as temperature and humidity.
+  - Example command for temperature: `;QT\r\n`
+- **Notify Characteristic**: Read responses from the device here.
 
-Download Raspberry Pi Imager: Head to the official Raspberry Pi website and download the Raspberry Pi Imager software here: https://www.raspberrypi.com/software/. This software will help you prepare the microSD card with the OS of your choice.
+### BLE Command Reference
+For a list of commands, see the **BLE Commands and Queries** page in this wiki.
 
-Install the OS: Insert the microSD card into your computer, open Raspberry Pi Imager, and select either Raspberry Pi OS with Desktop (for a full GUI experience) or Raspberry Pi OS Lite (for headless setup). Click "Write" to begin the installation process.
+---
 
-Initial Configuration: Once the OS is installed, insert the microSD card into your Raspberry Pi Zero 2W and power it up. For desktop setups, connect a monitor, keyboard, and mouse. For headless setups, you’ll need to enable SSH and configure Wi-Fi beforehand. You can do this by creating an empty ssh file and a wpa_supplicant.conf file in the boot directory of the microSD card. For more information on setting up a headless Raspberry Pi, refer to the documentation here: https://www.raspberrypi.com/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi.
+### Page 3: Connecting and Sending Commands from a Raspberry Pi
 
-Power and Boot Up: Power on your Pi by connecting it to a micro-USB power source. The Raspberry Pi should now boot with the OS you selected, allowing you to start configuring it for your projects.
+In this section, we’ll guide you through setting up BLE on your Raspberry Pi, installing the necessary libraries, and running Python scripts to interact with the Monty Home device.
 
+## Setting Up BLE on Raspberry Pi
 
-Sending your first Data Request
-Finding your 
- Sample Projects
-Beginner (Turn on an LED)
-Intermediate (Display data on a LCD Display)
-Advance (Using IFTTT)
+1. **Check BLE Support**: Ensure your Pi supports BLE. Most modern Raspberry Pi models, including the Pi Zero 2, have built-in Bluetooth.
+2. **Install Required Packages**:
+   - Update your system:
+     ```bash
+     sudo apt-get update
+     sudo apt-get upgrade
+     ```
+   - Install Python 3 and Pip if not already installed:
+     ```bash
+     sudo apt-get install python3 python3-pip
+     ```
 
+## Installing Required Libraries
+1. **Bleak**: For Bluetooth communication.
+   ```bash
+   pip install bleak
+   ```
+2. **Requests** (needed for Project 3):
+   ```bash
+   pip install requests
+   ```
+3. **Adafruit CircuitPython SSD1306** (for Project 2):
+   ```bash
+   pip install adafruit-circuitpython-ssd1306
+   ```
+4. **Pillow** (for image manipulation):
+   ```bash
+   pip install pillow
+   ```
 
+## Running Python Scripts on the Raspberry Pi
+Each project folder contains a Python script to scan, connect, and send BLE commands. For example, run **Project 1** with:
+   ```bash
+   python3 project1_temperature_led.py
+   ```
 
+### Additional Resources
+- [Python on Raspberry Pi](https://www.raspberrypi.org/documentation/computers/python.html)
+- [Getting Started with Python BLE on Raspberry Pi](https://learn.adafruit.com/circuitpython-on-raspberrypi-linux/ble_bluetooth)
 
+---
 
+### Page 4: Project 1 – Temperature-Based LED Control
+
+## Objective
+Control an LED based on the temperature data received from the Monty Home device.
+
+## Components Needed
+- **Raspberry Pi Zero 2**
+- **LED and 330-ohm resistor**
+- **Breadboard and jumper wires**
+
+## Hardware Setup
+1. Place the LED on the breadboard.
+2. Connect the anode (longer leg) of the LED to **GPIO pin 17** through a resistor.
+3. Connect the cathode (shorter leg) to a ground (GND) pin.
+
+## Code Explanation
+- **Query for Temperature**: The script sends `;QT\r\n` to request the temperature.
+- **LED Control**: If the temperature exceeds a threshold, the LED lights up.
+
+## Running the Code
+1. Set your desired threshold in `TEMPERATURE_THRESHOLD`.
+2. Run the script:
+   ```bash
+   python3 project1_temperature_led.py
+   ```
+
+### Resources and Further Reading
+- [Controlling GPIO Pins with Python](https://www.raspberrypi.org/documentation/usage/gpio/python/README.md)
+- [How to Use LEDs with Raspberry Pi](https://www.circuitbasics.com/raspberry-pi-gpio-basics-how-to-control-an-led/)
+
+---
+
+### Page 5: Project 2 – Display Temperature and Humidity on I2C Display
+
+## Objective
+Use an OLED I2C display to show real-time temperature and humidity data.
+
+## Components Needed
+- **Raspberry Pi Zero 2**
+- **SSD1306 OLED Display (128x32 or 128x64)**
+- **Jumper wires**
+
+## Hardware Setup
+1. Connect the OLED display:
+   - **SCL** to GPIO3.
+   - **SDA** to GPIO2.
+   - **VCC** to 3.3V power.
+   - **GND** to ground.
+
+## Code Explanation
+- **BLE Queries**: Queries `;QT\r\n` for temperature and `;QH\r\n` for humidity.
+- **Display Update**: Uses Pillow to render text on the OLED display, showing temperature and humidity.
+
+## Running the Code
+   ```bash
+   python3 project2_display.py
+   ```
+
+### Additional Resources
+- [Guide to Using OLED with Raspberry Pi](https://learn.adafruit.com/monochrome-oled-breakouts/python-usage)
+- [Pillow Documentation](https://pillow.readthedocs.io/en/stable/)
+
+---
+
+### Page 6: Project 3 – Temperature Alert via IFTTT
+
+## Objective
+Send an IFTTT alert when the temperature exceeds a specified threshold.
+
+## IFTTT Overview
+IFTTT (If This Then That) is a free web-based service to create chains of simple conditional statements. In this project, we’ll use IFTTT’s Webhooks service to send an alert when the temperature from the Monty Home device is too high.
+
+## Setting Up IFTTT
+1. Sign up for an account at [IFTTT](https://ifttt.com/).
+2. Create a new **Applet** with a Webhook trigger:
+   - Choose **Webhooks** as the “If” trigger.
+   - Set up a new event name (e.g., `temperature_alert`).
+3. Copy your Webhooks **API Key** from the IFTTT settings.
+
+## Code Explanation
+- **Temperature Query**: Uses `;QT\r\n` to get temperature data.
+- **IFTTT Webhook**: Sends a POST request to IFTTT if the temperature exceeds the threshold.
+
+## Running the Code
+1. Replace `IFTTT_EVENT_NAME` and `IFTTT_KEY` in the script with your values.
+2. Run the script:
+   ```bash
+   python3 project3_ifttt_alert.py
+   ```
+
+### Resources
+- [IFTTT Web
+
+hooks Documentation](https://ifttt.com/maker_webhooks)
+- [Setting Up Webhooks in IFTTT](https://medium.com/@shantanusinha/how-to-use-webhooks-in-ifttt-d559afdfd642)
+
+---
+
+Each section is organized to give newcomers a step-by-step guide, complete with setup details, external resources, and clear explanations for each part of the project. This structure should work well for your GitHub wiki.
