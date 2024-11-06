@@ -1,6 +1,8 @@
 
 This project uses an I2C OLED display connected to the Raspberry Pi to show real-time temperature and humidity data from the Monty Home device.
 
+Code : https://github.com/gtls64/MontyHome-Hackers-Guide/blob/main/sample-projects/i2c-display.py
+
 ## Components Needed
 - **Raspberry Pi Zero 2**
 - **SSD1306 OLED Display (128x32 or 128x64)**
