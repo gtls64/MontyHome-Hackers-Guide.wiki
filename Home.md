@@ -5,6 +5,11 @@
 
 Welcome to the **Monty Home Device Hacking Guide**! This wiki is your comprehensive guide to hacking and extending the functionality of the Monty Home BLE device. Originally designed to monitor compost conditions, the Monty Home device provides Bluetooth Low Energy (BLE) data on temperature, humidity, and other environmental metrics. This guide will take you through setting up, connecting, and expanding its uses with various projects.
 
+## Where to Buy Monty Home
+
+https://montycompost.co/
+![](https://d3k81ch9hvuctc.cloudfront.net/company/TgnCmb/images/a447bab5-e547-4b98-a70d-26946edb4e85.png)
+
 ## Overview
 
 In this guide, you'll learn how to:
