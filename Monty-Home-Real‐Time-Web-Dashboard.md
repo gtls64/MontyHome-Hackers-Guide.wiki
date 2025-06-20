@@ -12,5 +12,3 @@ Battery | Percent (%) | The current battery level of the Monty device.
 <!--EndFragment-->
 </body>
 </html>
-
-
