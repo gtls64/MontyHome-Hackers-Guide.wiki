@@ -1,0 +1,132 @@
+= Using the Monty Home Real-Time Web Dashboard =
+
+This guide provides step-by-step instructions on how to use the Monty Home Real-Time Web Dashboard to connect to your device, monitor its sensors, and export the data.
+
+== Requirements ==
+
+Before you begin, ensure you have the following:
+
+* '''A Monty Home device:''' The device must be charged and within Bluetooth range of your computer.
+* '''A compatible web browser:''' This tool uses the Web Bluetooth API, which is currently best supported by ''Google Chrome'' on Windows, macOS, Linux, and Android.
+* '''The `monty_dashboard.html` file:''' You need the HTML file provided previously.
+
+----
+
+== Step-by-Step Guide ==
+
+=== 1. Open the Web Tool ===
+
+Simply open the `monty_dashboard.html` file in your Google Chrome browser. You can do this by double-clicking the file or by dragging it into a new Chrome tab.
+
+=== 2. Connect to Your Monty Device ===
+
+# Click the '''Connect to Monty Home''' button in the center of the screen.
+# A browser pop-up will appear, showing a list of nearby Bluetooth devices.
+# Select your Monty device from the list (it will likely be named "MontyHome" or similar).
+# Click '''Pair'''.
+
+Once connected, the status indicator in the top-right corner will turn green, and the main dashboard will appear.
+
+=== 3. Start Data Collection ===
+
+# Click the green '''Start Reading Data''' button.
+# The application will now begin its automated data collection cycle.
+
+The process for each cycle is as follows:
+
+* '''Request Data:''' The tool sends commands to the Monty device one by one, requesting Temperature, Humidity, CO₂, TVOC, and Battery Level. It waits for a response to each command before sending the next one.
+* '''Update Dashboard:''' As each piece of data is received, the corresponding card on the dashboard will update with the new value and a timestamp.
+* '''Reboot Device:''' After all sensor data for the cycle has been collected, the tool sends a `CR` command to reboot the Monty device. The status indicator will turn yellow.
+* '''Wait and Reconnect:''' The tool will then wait for 60 seconds while the device restarts. The status indicator will show a countdown. After the wait, it will automatically reconnect to the device to start the next cycle.
+
+This loop will continue until you manually stop it.
+
+=== 4. Stop Data Collection ===
+
+To stop the process, click the red '''Stop Reading Data''' button. The current cycle will finish, but a new one will not begin. The device will remain connected.
+
+=== 5. Export Data ===
+
+All data collected during the session is stored in your browser's memory.
+
+# Choose your desired format: '''JSON''' or '''CSV'''.
+# Click the '''Export Data''' button.
+# A file named `monty_data_[timestamp].json` or `monty_data_[timestamp].csv` will be downloaded to your computer.
+
+----
+
+== Understanding the Dashboard ==
+
+The dashboard displays real-time readings from the Monty device's sensors.
+
+{| class="wikitable"
+|+ Dashboard Metrics
+|-
+! Metric
+! Unit
+! Description
+|-
+| '''Temperature'''
+| Degrees Celsius (°C)
+| The ambient temperature reading from the NTC sensor.
+|-
+| '''Humidity'''
+| Percent (%)
+| The relative humidity reading.
+|-
+| '''CO₂'''
+| Parts Per Million (ppm)
+| The concentration of Carbon Dioxide.
+|-
+| '''TVOC'''
+| Parts Per Billion (ppb)
+| The concentration of Total Volatile Organic Compounds.
+|-
+| '''Battery'''
+| Percent (%)
+| The current battery level of the Monty device.
+|}
+
+== BLE Commands Used ==
+
+The web tool communicates with the Monty device using the following commands:
+
+{| class="wikitable"
+|+ BLE Commands
+|-
+! Command
+! Response ID
+! Description
+|-
+| <code>;QT</code>
+| <code>;RT</code>
+| Requests the current NTC Temperature.
+|-
+| <code>;QH</code>
+| <code>;RH</code>
+| Requests the current Relative Humidity.
+|-
+| <code>;QC</code>
+| <code>;RC</code>
+| Requests the current CO₂ reading.
+|-
+| <code>;QO</code>
+| <code>;RO</code>
+| Requests the current TVOC reading.
+|-
+| <code>;QL</code>
+| <code>;RL</code>
+| Requests the current battery level.
+|-
+| <code>;CR</code>
+| -
+| Reboots the device.
+|}
+
+----
+
+== Source Code ==
+
+The complete source code for the Real-Time Web Dashboard, along with other related projects, can be found on GitHub:
+
+* [https://github.com/gtls64/MontyHome-Hackers-Guide/tree/main/real-time-web-dashboard MontyHome-Hackers-Guide/real-time-web-dashboard]
